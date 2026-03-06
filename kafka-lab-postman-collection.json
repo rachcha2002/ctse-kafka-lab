@@ -1,0 +1,100 @@
+{
+  "info": {
+    "name": "Kafka Microservices Lab",
+    "_postman_id": "kafka-lab-collection-2024",
+    "description": "Event-Driven Architecture with Kafka - CTSE Lab 6",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Order (via API Gateway)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": \"ORD-1001\",\n  \"item\": \"Laptop\",\n  \"quantity\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/orders",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["orders"]
+        },
+        "description": "Creates an order through the API Gateway (port 8080). The API Gateway routes this to the Order Service (8081), which then publishes an OrderCreated event to Kafka topic 'order-topic'. Both Inventory and Billing services consume this event."
+      },
+      "response": []
+    },
+    {
+      "name": "Create Order (Direct to Order Service)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": \"ORD-1002\",\n  \"item\": \"Keyboard\",\n  \"quantity\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8081/orders",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["orders"]
+        },
+        "description": "Sends order directly to the Order Service (port 8081), bypassing the API Gateway."
+      },
+      "response": []
+    },
+    {
+      "name": "Create Order - Phone",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": \"ORD-1003\",\n  \"item\": \"Phone\",\n  \"quantity\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/orders",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["orders"]
+        },
+        "description": "Test order for a Phone item."
+      },
+      "response": []
+    }
+  ]
+}
